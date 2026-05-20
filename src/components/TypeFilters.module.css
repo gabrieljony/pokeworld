@@ -1,0 +1,36 @@
+.nav {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  padding: 6px 16px;
+  border-radius: 50px;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Kanit', sans-serif;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: .75;
+  transition: .2s;
+  cursor: pointer;
+}
+
+.btn:hover { opacity: 1; transform: scale(1.05) }
+
+.btn.active {
+  opacity: 1;
+  box-shadow: 0 4px 16px rgba(0,0,0,.3);
+  transform: scale(1.05);
+}
+
+@media (max-width: 480px) {
+  .nav { padding: 16px 16px 0 }
+}

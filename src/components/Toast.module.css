@@ -1,0 +1,22 @@
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1a1a2e;
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 2000;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: .3s;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+  pointer-events: none;
+}
+
+.show {
+  transform: translateY(0);
+  opacity: 1;
+}

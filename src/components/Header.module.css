@@ -1,0 +1,130 @@
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+}
+
+.inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.ball {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #E3350D 50%, #fff 50%);
+  position: relative;
+  border: 3px solid rgba(255,255,255,.3);
+  box-shadow: 0 0 20px rgba(227,53,13,.5);
+  flex-shrink: 0;
+}
+
+.ball::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid rgba(255,255,255,.5);
+}
+
+.logoText {
+  color: #fff;
+  font-family: 'Kanit', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logoText span { color: #f5c518 }
+
+.searchBar {
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,.1);
+  border: 2px solid rgba(255,255,255,.15);
+  border-radius: 50px;
+  padding: 0 16px;
+  transition: .2s;
+}
+
+.searchBar:focus-within {
+  background: rgba(255,255,255,.18);
+  border-color: rgba(255,255,255,.35);
+}
+
+.searchBar input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  padding: 10px 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.searchBar input::placeholder { color: rgba(255,255,255,.5) }
+
+.searchIcon { color: rgba(255,255,255,.6); font-size: 18px }
+
+.genTabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.genTab {
+  background: rgba(255,255,255,.08);
+  border: 1.5px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.7);
+  border-radius: 50px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Kanit', sans-serif;
+  cursor: pointer;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.genTab:hover,
+.genTab.active {
+  background: #E3350D;
+  border-color: #E3350D;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(227,53,13,.4);
+}
+
+@media (max-width: 768px) {
+  .genTabs { display: none }
+  .inner { flex-wrap: wrap }
+}
+
+@media (max-width: 480px) {
+  .inner { padding: 12px 16px }
+  .logoText { font-size: 18px }
+}

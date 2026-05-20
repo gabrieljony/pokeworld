@@ -1,0 +1,252 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  animation: fadeIn .2s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+.modal {
+  background: #fff;
+  border-radius: 28px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0,0,0,.3);
+  animation: slideUp .25s ease;
+}
+
+@keyframes slideUp {
+  from { transform: scale(.93) translateY(20px); opacity: 0 }
+  to   { transform: scale(1) translateY(0); opacity: 1 }
+}
+
+.header {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  bottom: -80px;
+  right: -60px;
+}
+
+.num {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  font-family: 'Kanit', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: rgba(255,255,255,.8);
+  letter-spacing: 1px;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255,255,255,.2);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .2s;
+  z-index: 10;
+}
+
+.close:hover { background: rgba(255,255,255,.35) }
+
+.img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,.3));
+  position: relative;
+  z-index: 1;
+}
+
+.body { padding: 24px }
+
+.name {
+  font-family: 'Kanit', sans-serif;
+  font-weight: 900;
+  font-size: 34px;
+  color: var(--text);
+  text-transform: capitalize;
+  margin-bottom: 8px;
+}
+
+.types {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.typeBadge {
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Kanit', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #fff;
+}
+
+.section { margin-bottom: 20px }
+
+.sectionTitle {
+  font-family: 'Kanit', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.infoChip {
+  background: #f8f9ff;
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lbl {
+  font-size: 11px;
+  color: var(--text2);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.val {
+  font-family: 'Kanit', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.statBars { display: flex; flex-direction: column; gap: 10px }
+
+.statRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.statName {
+  width: 80px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .3px;
+  flex-shrink: 0;
+}
+
+.statNum {
+  width: 32px;
+  font-family: 'Kanit', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.barWrap {
+  flex: 1;
+  background: #f0f0f0;
+  border-radius: 50px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 50px;
+  transition: width .8s ease;
+}
+
+.abilities {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ability {
+  background: #f8f9ff;
+  border: 2px solid #e8e8f0;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.navBtns {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.navBtn {
+  background: #f8f9ff;
+  border: 2px solid #e8e8f0;
+  border-radius: 14px;
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  transition: .2s;
+}
+
+.navBtn:hover:not(:disabled) {
+  background: var(--dark);
+  color: #fff;
+  border-color: var(--dark);
+}
+
+.navBtn:disabled { opacity: .4; cursor: not-allowed }
+
+@media (max-width: 480px) {
+  .modal { border-radius: 20px }
+  .img { width: 120px; height: 120px }
+  .name { font-size: 26px }
+  .navBtn { padding: 8px 14px; font-size: 13px }
+}
